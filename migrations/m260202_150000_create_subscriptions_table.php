@@ -20,9 +20,8 @@ class m260202_150000_create_subscriptions_table extends Migration
             'created_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP'),
         ]);
 
-        $this->createIndex('idx-subscriptions-user_id', '{{%subscriptions}}', 'user_id');
-        $this->createIndex('idx-subscriptions-author_id', '{{%subscriptions}}', 'author_id');
-        $this->createIndex('idx-subscriptions-phone', '{{%subscriptions}}', 'phone');
+        //пока только явная оптимизация
+        $this->createIndex('index-subscriptions-author_id', '{{%subscriptions}}', 'author_id');
 
         $this->addForeignKey(
             'fk-subscriptions-author_id',
@@ -32,14 +31,6 @@ class m260202_150000_create_subscriptions_table extends Migration
             'id',
             'CASCADE'
         );
-
-        // user_id NULL для гостей, phone уникален в рамках автора
-        $this->createIndex(
-            'idx-subscriptions-unique-phone',
-            '{{%subscriptions}}',
-            ['phone', 'author_id'],
-            true
-        );
     }
 
     /**
@@ -48,10 +39,7 @@ class m260202_150000_create_subscriptions_table extends Migration
     public function safeDown()
     {
         $this->dropForeignKey('fk-subscriptions-author_id', '{{%subscriptions}}');
-        $this->dropIndex('idx-subscriptions-unique-phone', '{{%subscriptions}}');
-        $this->dropIndex('idx-subscriptions-phone', '{{%subscriptions}}');
-        $this->dropIndex('idx-subscriptions-author_id', '{{%subscriptions}}');
-        $this->dropIndex('idx-subscriptions-user_id', '{{%subscriptions}}');
+        $this->dropIndex('index-subscriptions-author_id', '{{%subscriptions}}');
 
         $this->dropTable('{{%subscriptions}}');
     }

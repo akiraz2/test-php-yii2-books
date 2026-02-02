@@ -23,7 +23,7 @@ class m260202_150200_create_users_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->createIndex('idx-users-email', '{{%users}}', 'email');
+        $this->createIndex('index-users-email', '{{%users}}', 'email');
     }
 
     /**
@@ -31,7 +31,7 @@ class m260202_150200_create_users_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropIndex('idx-users-email', '{{%users}}');
+        $this->dropIndex('index-users-email', '{{%users}}');
         $this->dropTable('{{%users}}');
     }
 }

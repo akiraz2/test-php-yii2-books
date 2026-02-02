@@ -23,7 +23,7 @@ class m260202_145047_create_books_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->createIndex('idx-books-isbn', '{{%books}}', 'isbn');
+        $this->createIndex('index-books-isbn', '{{%books}}', 'isbn');
     }
 
     /**
